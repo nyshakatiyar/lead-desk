@@ -1,0 +1,36 @@
+name: Regression baseline proof (expected failures)
+on:
+  push:
+    branches: [fix/lead-desk-six-incidents]
+  workflow_dispatch:
+jobs:
+  demonstrate-red:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run new regression tests against unmodified starter implementation
+        shell: bash
+        run: |
+          git worktree add /tmp/lead-desk-original origin/main
+          cp test/incidents.test.js /tmp/lead-desk-original/test/incidents.test.js
+          cd /tmp/lead-desk-original
+          npm ci
+          set +e
+          TZ=UTC node --test test/incidents.test.js > "$GITHUB_WORKSPACE/baseline-tap.txt" 2>&1
+          status=$?
+          set -e
+          cat "$GITHUB_WORKSPACE/baseline-tap.txt"
+          test "$status" -ne 0
+          failures=$(grep -c '^not ok [0-9]' "$GITHUB_WORKSPACE/baseline-tap.txt" || true)
+          echo "Baseline regression failures: $failures"
+          test "$failures" -eq 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-tap
+          path: baseline-tap.txt

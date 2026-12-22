@@ -1,0 +1,23 @@
+name: Lead Desk checks
+on:
+  push:
+    branches: [main, fix/lead-desk-six-incidents]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - name: Regression tests
+        run: TZ=UTC npm test
+      - name: Production web build
+        run: npm run build

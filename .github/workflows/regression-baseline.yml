@@ -1,7 +1,7 @@
 name: Regression baseline proof (expected failures)
 on:
   push:
-    branches: [fix/lead-desk-six-incidents]
+    branches: [main]
   workflow_dispatch:
 jobs:
   demonstrate-red:
@@ -16,7 +16,7 @@ jobs:
       - name: Run new regression tests against unmodified starter implementation
         shell: bash
         run: |
-          git worktree add /tmp/lead-desk-original origin/main
+          git worktree add --detach /tmp/lead-desk-original 5f0bd3d75225d28dbc6fd7412c431ce34c3d5b63
           cp test/incidents.test.js /tmp/lead-desk-original/test/incidents.test.js
           cd /tmp/lead-desk-original
           npm ci

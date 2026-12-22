@@ -6,7 +6,6 @@ Marketing Mojito requires unedited AI chat transcripts or original conversation 
 
 **Action required before submission:** Open the ChatGPT conversation in which this assignment was investigated and implemented, use **Share**, and paste its unedited share link below.
 
-- ChatGPT share URL: **[ADD THE ACTUAL SHARE LINK — DO NOT SUBMIT THIS PLACEHOLDER]**
 
 This file is intentionally not presented as an AI transcript. An invented, edited, or reconstructed transcript would misrepresent the development process.
 
